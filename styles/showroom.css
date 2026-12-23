@@ -1,0 +1,529 @@
+
+/* Typography and shared controls */
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f7f4ef;
+  color: #211d19;
+  font: 14px Arial,sans-serif;
+}
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: 12px;
+}
+button:hover {
+  background: #0001;
+}
+header,footer,nav,.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+header,footer {
+  height: 10dvh;
+  padding: 0 3vw;
+}
+header {
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+strong {
+  font-size: clamp(14px,2vw,29px);
+  letter-spacing: .24em;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+img {
+  display: block;
+  width: 100%;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Bag and size selection */
+.round {
+  border: 1px solid #bcb4aa;
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  font-size: 19px;
+  margin-left: 5px;
+}
+dialog {
+  border: none;
+  background: #fbf9f4;
+  color: inherit;
+  width: min(440px,100%);
+  height: 100%;
+  max-height: 100%;
+  max-width: 100%;
+  margin: 0 0 0 auto;
+  padding: 24px;
+}
+dialog::backdrop {
+  background: #170f0960;
+}
+#shot img {
+  position: absolute;
+  max-width: none;
+}
+h2 {
+  font-size: 28px;
+  letter-spacing: -1px;
+  margin: 12px 0;
+}
+p {
+  line-height: 1.6;
+  color: #685f58;
+}
+.buy {
+  background: #221e1b;
+  color: white;
+  width: 100%;
+  margin-top: 20px;
+  padding: 18px;
+  border-radius: 4px;
+}
+.buy:hover,.chosen {
+  background: #55222b;
+  color: white;
+}
+.size {
+  border: 1px solid #bbb;
+  margin: 4px;
+  min-width: 42px;
+}
+.item {
+  border-bottom: 1px solid #ddd;
+  padding: 15px 0;
+}
+@media(max-width:720px) {
+  header,footer {
+    padding: 0 12px;
+  }
+  header {
+    font-size: 10px;
+  }
+  strong {
+    letter-spacing: .14em;
+  }
+}
+
+/* Sticky header and showroom displays */
+header {
+  position: sticky;
+  top: 0;
+  background: #f7f4ef;
+  z-index: 10;
+  height: 72px;
+  border-bottom: 1px solid #241d181a;
+}
+header button {
+  font-weight: 500;
+  font-size: 14px;
+  padding: 10px 12px;
+}
+header [aria-pressed=true] {
+  box-shadow: inset 0 -2px #601e27;
+  color: #601e27;
+  font-weight: bold;
+}
+main {
+  height: auto;
+  overflow: visible;
+  touch-action: auto;
+  cursor: auto;
+  background: none;
+}
+section {
+  position: relative;
+  overflow: hidden;
+  scroll-margin-top: 80px;
+}
+.scene {
+  position: relative;
+  overflow: hidden;
+}
+.scene>div {
+  position: relative;
+  width: 100%;
+}
+.scene img {
+  display: block;
+}
+.strip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 4vw;
+}
+.strip b {
+  font-size: clamp(19px,2vw,32px);
+  letter-spacing: -.04em;
+}
+.strip span {
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+#links {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  font-size: 13px;
+  padding: 14px 0;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+#clothing .strip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+#clothing .strip b {
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+#clothing .scene {
+  height: 45vw;
+}
+#clothing .scene>div {
+  top: -5vw;
+}
+#clothing.single .scene {
+  height: min(67vw,72dvh);
+  width: min(81vw,87dvh);
+  margin: auto;
+}
+#clothing.single .scene>div {
+  width: 200%;
+  top: -10%;
+}
+#clothing.single.women .scene>div {
+  left: -100%;
+}
+#accessories .scene {
+  height: 49vw;
+}
+#accessories .scene>div {
+  top: -5vw;
+}
+#footwear .scene {
+  height: 58vw;
+}
+#footwear .scene>div {
+  top: -6vw;
+}
+#footwear .scene>div:after {
+  position: absolute;
+  top: 39%;
+  left: 4%;
+  background: #eee2d5;
+  padding: 1% 2%;
+  font-size: 1vw;
+  letter-spacing: .1em;
+  content: 'SHOP SNEAKERS';
+  pointer-events: none;
+}
+.pick {
+  display: flex;
+  overflow: auto;
+  padding: 14px 3vw 25px;
+  gap: 10px;
+}
+.pick button {
+  flex: 1;
+  min-width: max-content;
+  text-align: left;
+  border-top: 1px solid #bbb3a9;
+  font-size: 13px;
+}
+.pick small {
+  display: block;
+  color: #675d53;
+  margin-top: 6px;
+}
+@media(max-width:760px) {
+  header {
+    height: 86px;
+    align-items: flex-end;
+  }
+  strong {
+    top: 13px;
+  }
+  header button {
+    font-size: 13px;
+  }
+  #clothing:not(.single) .scene {
+    height: 68vw;
+    overflow: auto;
+  }
+  #clothing:not(.single) .scene>div {
+    width: 150%;
+    top: -7vw;
+  }
+  #clothing.single .scene {
+    height: 83vw;
+    width: 100%;
+  }
+  #clothing .strip {
+    display: none;
+  }
+  #accessories .scene {
+    height: 78vw;
+    overflow: auto;
+  }
+  #accessories .scene>div {
+    width: 155%;
+    top: -8vw;
+  }
+  .strip span {
+    font-size: 10px;
+  }
+  section {
+    scroll-margin-top: 86px;
+  }
+}
+
+/* Click targets are positioned over the items in each photograph. */
+.garment {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  top: 29%;
+  height: 41%;
+  cursor: pointer;
+}
+.garment:hover {
+  text-decoration: none;
+  background: #fff1;
+}
+.garment span {
+  background: #fffc;
+  padding: 6px 10px;
+  font-size: 12px;
+  border-radius: 30px;
+  white-space: nowrap;
+  box-shadow: 0 2px 10px #0002;
+}
+.garment:hover span {
+  background: #241e19;
+  color: white;
+}
+
+/* The collection grid uses four columns on desktop and two on mobile. */
+.catalog {
+  background: #f7f4ef;
+  padding: 3vw 4vw;
+  min-height: 90vh;
+}
+.catalog h1 {
+  font-size: clamp(38px,5vw,76px);
+  margin: 24px 0;
+  letter-spacing: -.05em;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 24px 14px;
+}
+.grid button {
+  text-align: left;
+  padding: 0;
+  line-height: 1.8;
+}
+.photo {
+  display: block;
+  aspect-ratio: 1;
+  background-size: 400% 400%;
+  margin-bottom: 10px;
+}
+.grid small {
+  display: block;
+  color: #655c55;
+}
+.grid button:hover .photo {
+  filter: brightness(.95);
+}
+.catalog a {
+  display: inline-block;
+  padding: 12px 18px 12px 0;
+}
+@media(max-width:760px) {
+  .grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+  .garment span {
+    font-size: 10px;
+    padding: 5px;
+  }
+  .catalog {
+    padding-top: 20px;
+  }
+}
+.heroLink {
+  position: absolute;
+  inset: 8% 0 25%;
+}
+.pick a {
+  flex: 1;
+  min-width: max-content;
+  padding: 12px;
+  border-top: 1px solid #ac9f94;
+}
+.pick a:hover {
+  background: #fff8;
+  text-decoration: none;
+}
+#footwear .garment {
+  align-items: end;
+  padding-bottom: 3%;
+}
+#accessories .garment span {
+  font-size: clamp(9px,1vw,13px);
+}
+@media(max-width:600px) {
+  #footwear .garment span {
+    padding: 4px;
+    font-size: 9px;
+  }
+  #footwear .garment {
+    padding-bottom: 1%;
+  }
+}
+
+/* The product viewer fills the window. Stack controls below the image on phones. */
+dialog.full {
+  width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  padding: 0;
+  background: #f8f6f1;
+}
+.full>.row {
+  height: 72px;
+  padding: 0 4vw;
+  background: #faf9f5;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+.viewer {
+  display: grid;
+  grid-template-columns: 63% 37%;
+  min-height: calc(100dvh - 72px);
+}
+.visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #e9e6e0;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+}
+.visual:active {
+  cursor: grabbing;
+}
+#shot.spin {
+  margin: 0;
+  width: min(60vw,calc(100dvh - 170px));
+  height: auto;
+  aspect-ratio: 1;
+  background-size: 400% 400%;
+  border-radius: 0;
+  mix-blend-mode: multiply;
+  transition: scale .2s;
+  pointer-events: none;
+}
+.controls {
+  position: absolute;
+  bottom: 15px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  background: #fffdf7eb;
+  border-radius: 36px;
+}
+.controls button {
+  padding: 9px;
+  border-radius: 22px;
+}
+.controls output {
+  min-width: 45px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.visual small {
+  position: absolute;
+  top: 20px;
+  left: 22px;
+  letter-spacing: .07em;
+}
+.info {
+  align-self: center;
+  padding: 4vw;
+}
+.info h2 {
+  font-size: clamp(30px,3.3vw,60px);
+  line-height: 1.04;
+  letter-spacing: -.045em;
+}
+.info h4 {
+  margin-top: 32px;
+}
+.info .size {
+  margin: 0 6px 6px 0;
+}
+.info small {
+  color: #706960;
+}
+@media(max-width:740px) {
+  .viewer {
+    display: block;
+  }
+  .visual {
+    height: 52dvh;
+  }
+  #shot.spin {
+    width: min(94vw,44dvh);
+  }
+  .full>.row {
+    height: 56px;
+  }
+  .info {
+    padding: 24px;
+  }
+  .controls {
+    bottom: 8px;
+  }
+  .visual small {
+    top: 10px;
+  }
+  .info h4 {
+    margin-top: 16px;
+  }
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
