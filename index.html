@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SEVN SUPPLY — Drop 01</title>
+  <link rel="stylesheet" href="styles/showroom.css">
+</head>
+<body>
+  <!-- Keep the header available while shoppers scroll through the three displays. -->
+  <header>
+    <div id="filters" aria-label="Choose collection"></div>
+    <strong>SEVN SUPPLY</strong>
+    <button id="cart" onclick="showBag()">BAG (0)</button>
+  </header>
+  <div id="links">
+    <a href="#clothing">Clothing</a>
+    <a href="#accessories">Accessories</a>
+    <a href="#footwear">Footwear</a>
+  </div>
+  <main id="stage"></main>
+  <!-- A single accessible dialog switches between full-screen products and the bag. -->
+  <dialog id="panel"></dialog>
+  <!-- Regular scripts work even when index.html is opened without a server. -->
+  <script src="scripts/products.js"></script>
+  <script src="scripts/shopping-bag.js"></script>
+  <script src="scripts/product-viewer.js"></script>
+  <script src="scripts/showroom.js"></script>
+</body>
+</html>
