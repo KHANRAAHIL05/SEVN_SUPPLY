@@ -26,6 +26,9 @@ try {
 }
 
 function refreshBag() {
+  const cart = document.getElementById("cart");
+  if (bag.length) cart.dataset.items = bag.length;
+  else delete cart.dataset.items;
   document.getElementById('cart').textContent = 'BAG (' + bag.length + ')';
   try {
     localStorage.setItem(storageKey, JSON.stringify(bag));

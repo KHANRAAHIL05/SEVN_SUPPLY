@@ -69,6 +69,7 @@ function render(filter = audience) {
   ).join('');
   const rack = audience === 'All' ? 'four-piece-rack' : 'filtered-racks';
   document.getElementById('stage').innerHTML = inCategory ? categoryPage(route) :
+    mobileLayout.matches ? mobileShowroom() :
     displaySection('clothing','DROP 01',rack,filteredRacks[audience] || sharedRack) +
     displaySection('accessories','Accessories','accessory-gallery',accessoryDisplay) +
     displaySection('footwear','Footwear','footwear-studio',shoeDisplay);

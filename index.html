@@ -5,10 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SEVN SUPPLY — Drop 01</title>
   <link rel="stylesheet" href="styles/showroom.css">
+  <link rel="stylesheet" href="styles/mobile-shelves.css" media="(max-width: 760px)">
 </head>
 <body>
   <!-- Keep the header available while shoppers scroll through the three displays. -->
   <header>
+    <button id="menuButton" style="display:none" aria-label="Open menu" onclick="openMobileMenu()"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 5h22M1 12h22M1 19h22"/></svg></button>
     <div id="filters" aria-label="Choose collection"></div>
     <strong><a href="./" data-home aria-label="SEVN SUPPLY home">SEVN SUPPLY</a></strong>
     <div class="actions">
@@ -29,6 +31,7 @@
   <script src="scripts/products.js"></script>
   <script src="scripts/shopping-bag.js"></script>
   <script src="scripts/product-viewer.js"></script>
+  <script src="scripts/mobile-shelves.js"></script>
   <script src="scripts/showroom.js"></script>
 </body>
 </html>
