@@ -287,28 +287,11 @@ a:hover {
 /* Click targets are positioned over the items in each photograph. */
 .garment {
   position: absolute;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  top: 29%;
-  height: 41%;
   cursor: pointer;
 }
 .garment:hover {
   text-decoration: none;
   background: #fff1;
-}
-.garment span {
-  background: #fffc;
-  padding: 6px 10px;
-  font-size: 12px;
-  border-radius: 30px;
-  white-space: nowrap;
-  box-shadow: 0 2px 10px #0002;
-}
-.garment:hover span {
-  background: #241e19;
-  color: white;
 }
 
 /* The collection grid uses four columns on desktop and two on mobile. */
@@ -353,10 +336,6 @@ a:hover {
   .grid {
     grid-template-columns: repeat(2,1fr);
   }
-  .garment span {
-    font-size: 10px;
-    padding: 5px;
-  }
   .catalog {
     padding-top: 20px;
   }
@@ -364,22 +343,6 @@ a:hover {
 .heroLink {
   position: absolute;
   inset: 8% 0 25%;
-}
-#footwear .garment {
-  align-items: end;
-  padding-bottom: 3%;
-}
-#accessories .garment span {
-  font-size: clamp(9px,1vw,13px);
-}
-@media(max-width:600px) {
-  #footwear .garment span {
-    padding: 4px;
-    font-size: 9px;
-  }
-  #footwear .garment {
-    padding-bottom: 1%;
-  }
 }
 
 /* The product viewer fills the window. Stack controls below the image on phones. */
@@ -537,9 +500,7 @@ body:has(dialog[open]) {
 [data-theme="dark"] button:hover { background: #ffffff18; }
 [data-theme="dark"] .buy { background: var(--ink); color: var(--surface); }
 [data-theme="dark"] :is(.chosen, .buy:hover) { background: var(--accent); color: #241319; }
-[data-theme="dark"] .garment span,
 [data-theme="dark"] .controls { background: #211e1be8; color: var(--ink); }
-[data-theme="dark"] .garment:hover span { background: #652d39; }
 [data-theme="dark"] .visual { background: #292725; }
 [data-theme="dark"] #shot.spin { mix-blend-mode: normal; }
 [data-theme="dark"] :is(#clothing .strip, #footwear .scene>div:after) { color: #211d19; }

@@ -25,9 +25,8 @@ function matchesFilter(item) {
 }
 
 function thumbnail([category,left,top,width,height]) {
-  return `<a class="garment" href="#${category}"
-    style="left:${left}%;top:${top}%;width:${width}%;height:${height}%">
-    <span>${category} ↗</span></a>`;
+  return `<a class="garment" aria-label="${category}" href="#${category}"
+    style="left:${left}%;top:${top}%;width:${width}%;height:${height}%"></a>`;
 }
 
 function displaySection(section,title,image,rectangles) {
