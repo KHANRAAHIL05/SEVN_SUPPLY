@@ -10,11 +10,15 @@
   <!-- Keep the header available while shoppers scroll through the three displays. -->
   <header>
     <div id="filters" aria-label="Choose collection"></div>
-    <strong>SEVN SUPPLY</strong>
-    <button id="cart" onclick="showBag()">BAG (0)</button>
+    <strong><a href="./" data-home aria-label="SEVN SUPPLY home">SEVN SUPPLY</a></strong>
+    <div class="actions">
+      <button id="theme" aria-label="Switch to dark mode"></button>
+      <button id="cart" onclick="showBag()">BAG (0)</button>
+    </div>
   </header>
   <div id="links">
     <a href="#clothing">Clothing</a>
+    <a id="skirts" href="#Skirts">Skirts</a>
     <a href="#accessories">Accessories</a>
     <a href="#footwear">Footwear</a>
   </div>

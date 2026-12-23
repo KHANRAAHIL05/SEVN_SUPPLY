@@ -4,6 +4,8 @@ const money = amount => 'CA$' + amount;
 const storageKey = 'sevn-supply-bag-v1';
 
 function openPanel(title, body, fullScreen = false) {
+  const homeLink = '<a href="./" data-home aria-label="SEVN SUPPLY home">SEVN SUPPLY</a>';
+  title = title.replace('SEVN SUPPLY', homeLink);
   panel.className = fullScreen ? 'full' : '';
   panel.onkeydown = null;
   panel.innerHTML = `<div class="row">

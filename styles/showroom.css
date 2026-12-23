@@ -20,12 +20,12 @@ button {
 button:hover {
   background: #0001;
 }
-header,footer,nav,.row {
+header,.row {
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
-header,footer {
+header {
   height: 10dvh;
   padding: 0 3vw;
 }
@@ -108,7 +108,7 @@ p {
   padding: 15px 0;
 }
 @media(max-width:720px) {
-  header,footer {
+  header {
     padding: 0 12px;
   }
   header {
@@ -242,24 +242,6 @@ a:hover {
   content: 'SHOP SNEAKERS';
   pointer-events: none;
 }
-.pick {
-  display: flex;
-  overflow: auto;
-  padding: 14px 3vw 25px;
-  gap: 10px;
-}
-.pick button {
-  flex: 1;
-  min-width: max-content;
-  text-align: left;
-  border-top: 1px solid #bbb3a9;
-  font-size: 13px;
-}
-.pick small {
-  display: block;
-  color: #675d53;
-  margin-top: 6px;
-}
 @media(max-width:760px) {
   header {
     height: 86px;
@@ -382,16 +364,6 @@ a:hover {
 .heroLink {
   position: absolute;
   inset: 8% 0 25%;
-}
-.pick a {
-  flex: 1;
-  min-width: max-content;
-  padding: 12px;
-  border-top: 1px solid #ac9f94;
-}
-.pick a:hover {
-  background: #fff8;
-  text-decoration: none;
 }
 #footwear .garment {
   align-items: end;
@@ -527,3 +499,47 @@ dialog.full {
 body:has(dialog[open]) {
   overflow: hidden;
 }
+
+.actions, #theme {
+  display: flex;
+  align-items: center;
+}
+#theme {
+  border-radius: 50%;
+  padding: 10px;
+}
+[data-home]:hover {
+  text-decoration: none;
+}
+@media (max-width: 480px) {
+  header button { padding-inline: 8px; }
+  #links { gap: 14px; }
+}
+
+/* Theme the interface without changing fabric or jewelry colors. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --surface: #171615;
+  --ink: #f6f1e9;
+  --muted: #c7bfb5;
+  --accent: #eca9b2;
+}
+[data-theme="dark"] :is(body, header, .catalog, dialog, .full > .row) {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: #443e3a;
+}
+[data-theme="dark"] :is(p, .grid small, .info small) { color: var(--muted); }
+[data-theme="dark"] header [aria-pressed=true] {
+  color: var(--accent);
+  box-shadow: inset 0 -2px var(--accent);
+}
+[data-theme="dark"] button:hover { background: #ffffff18; }
+[data-theme="dark"] .buy { background: var(--ink); color: var(--surface); }
+[data-theme="dark"] :is(.chosen, .buy:hover) { background: var(--accent); color: #241319; }
+[data-theme="dark"] .garment span,
+[data-theme="dark"] .controls { background: #211e1be8; color: var(--ink); }
+[data-theme="dark"] .garment:hover span { background: #652d39; }
+[data-theme="dark"] .visual { background: #292725; }
+[data-theme="dark"] #shot.spin { mix-blend-mode: normal; }
+[data-theme="dark"] :is(#clothing .strip, #footwear .scene>div:after) { color: #211d19; }
